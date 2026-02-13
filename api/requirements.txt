@@ -1,0 +1,36 @@
+# Vercel API Dependencies (subset of backend requirements)
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.6
+
+# MongoDB Database
+motor>=3.3.2
+beanie>=1.25.0
+pymongo>=4.6.1
+
+# Redis & Caching
+redis>=5.0.1
+
+# Authentication
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+bcrypt==4.0.1
+pydantic[email]>=2.7.0
+pydantic-settings>=2.1.0
+
+# AI & ML
+openai>=1.10.0
+tiktoken>=0.7.0
+
+# Code Analysis
+astroid>=3.0.2
+pylint>=3.0.3
+
+# Utilities
+python-dotenv>=1.0.0
+pyyaml>=6.0.1
+tenacity>=8.2.3
+structlog>=24.1.0
+
+# Security
+cryptography>=41.0.7

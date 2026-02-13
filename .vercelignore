@@ -1,0 +1,24 @@
+# Dependencies
+node_modules
+.venv
+__pycache__
+
+# Docker
+Dockerfile
+docker-compose*.yml
+
+# Dev files
+*.pyc
+.pytest_cache
+.coverage
+*.egg-info
+
+# IDE
+.vscode
+.idea
+
+# Misc
+QA_TEST_REPORT.txt
+CHECKLIST.md
+SETUP_COMPLETE.md
+z.txt

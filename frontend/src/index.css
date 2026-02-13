@@ -1,0 +1,273 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom base styles */
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply bg-gray-900 text-gray-100 font-sans antialiased;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-800 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-600 rounded-full hover:bg-gray-500;
+  }
+
+  /* Selection color */
+  ::selection {
+    @apply bg-primary-500/30 text-white;
+  }
+}
+
+/* Custom component styles */
+@layer components {
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 
+           font-medium rounded-lg transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary-600 text-white hover:bg-primary-500 
+           focus:ring-primary-500 active:bg-primary-700;
+  }
+
+  .btn-secondary {
+    @apply btn bg-gray-700 text-white hover:bg-gray-600 
+           focus:ring-gray-500 active:bg-gray-800;
+  }
+
+  .btn-accent {
+    @apply btn bg-accent-600 text-white hover:bg-accent-500 
+           focus:ring-accent-500 active:bg-accent-700;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-gray-300 hover:bg-gray-800 
+           focus:ring-gray-500;
+  }
+
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-500 
+           focus:ring-red-500 active:bg-red-700;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-sm;
+  }
+
+  .btn-lg {
+    @apply px-6 py-3 text-lg;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-gray-800 rounded-xl border border-gray-700 
+           shadow-lg overflow-hidden;
+  }
+
+  .card-hover {
+    @apply card transition-all duration-300 
+           hover:border-primary-500/50 hover:shadow-primary-500/10 hover:shadow-xl
+           hover:-translate-y-1;
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg
+           text-white placeholder-gray-500
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
+           transition-all duration-200;
+  }
+
+  .input-error {
+    @apply border-red-500 focus:ring-red-500;
+  }
+
+  /* Labels */
+  .label {
+    @apply block text-sm font-medium text-gray-300 mb-1;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full 
+           text-xs font-medium;
+  }
+
+  .badge-primary {
+    @apply badge bg-primary-500/20 text-primary-400;
+  }
+
+  .badge-success {
+    @apply badge bg-green-500/20 text-green-400;
+  }
+
+  .badge-warning {
+    @apply badge bg-yellow-500/20 text-yellow-400;
+  }
+
+  .badge-danger {
+    @apply badge bg-red-500/20 text-red-400;
+  }
+
+  /* XP and Level displays */
+  .xp-badge {
+    @apply inline-flex items-center gap-1 px-2 py-1 
+           bg-game-xp/20 text-game-xp rounded-full text-sm font-medium;
+  }
+
+  .level-badge {
+    @apply inline-flex items-center gap-1 px-2 py-1 
+           bg-game-level/20 text-game-level rounded-full text-sm font-medium;
+  }
+
+  .streak-badge {
+    @apply inline-flex items-center gap-1 px-2 py-1 
+           bg-game-streak/20 text-game-streak rounded-full text-sm font-medium;
+  }
+
+  /* Progress bars */
+  .progress-bar {
+    @apply h-2 bg-gray-700 rounded-full overflow-hidden;
+  }
+
+  .progress-bar-fill {
+    @apply h-full bg-gradient-to-r from-primary-500 to-accent-500 
+           transition-all duration-500 ease-out;
+  }
+
+  /* Code blocks */
+  .code-block {
+    @apply bg-gray-900 rounded-lg p-4 font-mono text-sm 
+           border border-gray-700 overflow-x-auto;
+  }
+
+  /* Game mode cards */
+  .game-mode-card {
+    @apply card-hover p-6 cursor-pointer;
+  }
+
+  .game-mode-icon {
+    @apply text-4xl mb-4;
+  }
+
+  /* Tooltips */
+  .tooltip {
+    @apply absolute z-50 px-2 py-1 text-xs font-medium text-white 
+           bg-gray-800 rounded shadow-lg border border-gray-700
+           opacity-0 invisible transition-all duration-200;
+  }
+
+  .tooltip-visible {
+    @apply opacity-100 visible;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-40;
+  }
+
+  .modal {
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4;
+  }
+
+  .modal-content {
+    @apply bg-gray-800 rounded-2xl shadow-2xl border border-gray-700
+           max-w-lg w-full max-h-[90vh] overflow-auto;
+  }
+
+  /* Navigation */
+  .nav-link {
+    @apply flex items-center gap-2 px-4 py-2 text-gray-400 
+           rounded-lg transition-all duration-200
+           hover:bg-gray-800 hover:text-white;
+  }
+
+  .nav-link-active {
+    @apply bg-primary-500/10 text-primary-400;
+  }
+
+  /* Leaderboard */
+  .leaderboard-row {
+    @apply flex items-center gap-4 p-4 border-b border-gray-700 
+           last:border-b-0 transition-colors duration-200
+           hover:bg-gray-800/50;
+  }
+
+  .rank-badge {
+    @apply w-8 h-8 flex items-center justify-center rounded-full 
+           font-bold text-sm;
+  }
+
+  .rank-1 {
+    @apply bg-yellow-500 text-yellow-900;
+  }
+
+  .rank-2 {
+    @apply bg-gray-400 text-gray-900;
+  }
+
+  .rank-3 {
+    @apply bg-amber-700 text-amber-100;
+  }
+
+  /* Animations */
+  .animate-in {
+    @apply animate-fade-in;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-400 to-accent-400 
+           bg-clip-text text-transparent;
+  }
+
+  /* Glow effects */
+  .glow-primary {
+    @apply shadow-lg shadow-primary-500/25;
+  }
+
+  .glow-accent {
+    @apply shadow-lg shadow-accent-500/25;
+  }
+}
+
+/* Utility classes */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Monaco editor custom styles */
+.monaco-editor {
+  @apply rounded-lg overflow-hidden;
+}
+
+.monaco-editor .margin {
+  @apply bg-gray-900 !important;
+}
