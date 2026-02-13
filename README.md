@@ -169,26 +169,6 @@ For local MongoDB:
 MONGODB_URL=mongodb://localhost:27017/codequest
 ```
 
-**Optional OpenAI Setup** (for AI features):
-- Get API key from [OpenAI Platform](https://platform.openai.com/api-keys)
-- Add to `.env`: `OPENAI_API_KEY=sk-your-key-here`
-
-```powershell
-# Run the backend server
-python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-```
-
-Or use the provided script:
-```powershell
-.\run.ps1
-```
-
-The backend will be available at: http://localhost:8000
-
-API Documentation:
-- Swagger UI: http://localhost:8000/docs
-- ReDoc: http://localhost:8000/redoc
-
 ### Step 3: Frontend Setup
 
 Open a new terminal:
